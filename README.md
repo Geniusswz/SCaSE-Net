@@ -1,39 +1,100 @@
-# SCaSE-Net
+<h1 align="center">SCaSE-Net</h1>
+<p align="center"><strong>Dental pulp segmentation on CBCT-derived point clouds</strong></p>
+<p align="center">
+  <a href="#method">Method</a> ·
+  <a href="#results">Results</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#data-and-evaluation-protocol">Data</a> ·
+  <a href="#train-and-evaluate">Training</a>
+</p>
 
-SCaSE-Net classifies sampled positions inside a tooth as pulp or background. The
-model combines spatial and intensity differences between neighboring points,
-multi-scale graph connectivity encoded by heat kernel signatures (HKS), and
-descriptors taken from the original cone-beam CT (CBCT) around each point.
-The CBCT descriptors contribute to both the initial point representation and
-the conditioning step before classification.
+## Method
 
-## Check the paper's Table 2
+SCaSE-Net predicts whether each sampled position inside a tooth belongs to pulp
+or background. For each position, it combines the spatial and intensity
+differences between neighboring points, the point's connectivity at multiple
+scales, and the voxel neighborhood in the original cone-beam CT (CBCT).
 
-Run this from the repository root with Python 3.9 or later.
+```mermaid
+flowchart TD
+    points["Sampled points · xyz and intensity"]:::input
+    cbct["Original CBCT · voxel neighborhoods"]:::input
+    points --> raw["Point features"]:::raw
+    points --> local["Local spatial–intensity relations"]:::local
+    points --> hks["Multi-scale graph encoding · HKS"]:::hks
+    cbct --> context["Shared CBCT neighborhood encoder"]:::context
+    context --> raw
+    raw --> sum["Add point-aligned features"]:::stage
+    local --> sum
+    hks --> sum
+    sum --> backbone["PVCNN point–voxel backbone"]:::stage
+    backbone --> cnf["CBCT-conditioned feature fusion · CNF"]:::context
+    context --> cnf
+    cnf --> output["Per-point labels · pulp or background"]:::input
+    classDef input fill:#E7EFF8,stroke:#547999,color:#152D47
+    classDef raw fill:#F3F6FA,stroke:#71839A,color:#152D47
+    classDef local fill:#DBF1EA,stroke:#2C8C78,color:#103F35
+    classDef hks fill:#FFF0D9,stroke:#AA732C,color:#533712
+    classDef context fill:#EBE7F8,stroke:#7B61AD,color:#38275C
+    classDef stage fill:#E5EBF4,stroke:#5D7498,color:#1D3556
+```
+
+The heat kernel signature (HKS) describes the connections around each point
+over several diffusion times. The shared CBCT encoder supplies features at the
+backbone input and again before classification, where it conditions the
+backbone features through CNF. [Model source](scase/model.py)
+
+## Results
+
+| Dataset | Mean Dice | Evaluation |
+| --- | ---: | --- |
+| Pulpy3D | **89.70%** | Five source-grouped folds |
+| ToothFairy3 S | **96.60%** | One held-out fold |
+
+On Pulpy3D fold 0, HKS improved Dice by **2.45 percentage points** relative
+to equally wide Fourier coordinate features. Using the original CBCT
+neighborhood in place of the center intensity improved thin-structure
+recall by **2.90 percentage points**.
+
+> **Evaluation scope.** These results measure per-point classification on fixed
+> tooth samples. Reference annotations were used to retain all pulp points
+> when constructing the samples, including in the test split.
+
+![Paired differences between SCaSE-Net and the two representation controls for Dice, thin-structure recall, and normalized ASSD](docs/assets/rq2_paired_effects.png)
+
+<details>
+<summary><strong>Table 2 · Pulpy3D fold-0 representation controls</strong></summary>
+
+The runs used 1,981 training, 248 validation, and 558 test teeth. HD95 and
+ASSD are measured on normalized point coordinates.
+
+| Configuration | Dice | IoU | Precision | Recall | HD95 | ASSD | Thin recall | FP/tooth |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fourier coordinates | 0.8650 | 0.8020 | 0.8569 | 0.8957 | 0.0581 | 0.0135 | 0.8528 | 37.97 |
+| Center intensity | 0.8619 | 0.7966 | 0.8647 | 0.8851 | 0.0701 | 0.0150 | 0.8223 | 34.88 |
+| **SCaSE-Net** | **0.8896** | **0.8274** | **0.8904** | **0.9037** | **0.0448** | **0.0071** | 0.8513 | **31.38** |
+
+</details>
+
+| Question | Files |
+| --- | --- |
+| **RQ1** · Overall comparison | [Main results](results/rq1_main.json) · [Baseline settings](configs/README.md) |
+| **RQ2** · Which evidence helps? | [Table 2 and paired estimates](results/rq2_table2.json) · [Parameter scan](results/rq2_sensitivity.json) |
+| **RQ3** · What changes across ablations? | [Five-fold ablations](results/rq3_ablation.json) · [Matched validation-recall comparison](results/rq3_matched_recall.json) |
+
+## Quick start
+
+Run from the repository root with Python 3.9 or later. Table 2 is rendered
+from the archived results using the Python standard library. Markdown output
+includes the paired 95% source-group bootstrap intervals.
 
 ```sh
 python scripts/reproduce_table2.py
 python scripts/reproduce_table2.py --format csv
 ```
 
-The script renders the archived Pulpy3D fold-0 results from
-[`results/rq2_table2.json`](results/rq2_table2.json), including the paired
-source-group bootstrap intervals in the Markdown output. The runs used
-1,981 training, 248 validation, and 558 test teeth. The manuscript's primary
-distances (HD95 and ASSD) are defined on normalized point coordinates.
-
-| Configuration | Dice | IoU | Precision | Recall | HD95 | ASSD | Thin recall | FP/tooth |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Fourier coordinates | 0.8650 | 0.8020 | 0.8569 | 0.8957 | 0.0581 | 0.0135 | 0.8528 | 37.97 |
-| Center intensity | 0.8619 | 0.7966 | 0.8647 | 0.8851 | 0.0701 | 0.0150 | 0.8223 | 34.88 |
-| SCaSE-Net | 0.8896 | 0.8274 | 0.8904 | 0.9037 | 0.0448 | 0.0071 | 0.8513 | 31.38 |
-
-The [results directory](results/) also records the RQ1 aggregate comparisons
-on Pulpy3D (five folds) and ToothFairy3 S (one fold), the RQ2 parameter
-scan, and the RQ3 Pulpy3D ablations (five folds plus the fold-0 matched
-validation-recall comparison). Use [`scripts/plot_rq2.py`](scripts/plot_rq2.py)
-to plot the archived RQ2 contrasts and sensitivity scan. See the
-[baseline configuration guide](configs/README.md) for the RQ1 settings.
+To generate the RQ2 paired comparison and sensitivity plots, install
+Matplotlib and run the plotting script.
 
 ```sh
 python -m pip install matplotlib
@@ -80,6 +141,8 @@ before using the builders.
 
 ## Train and evaluate
 
+### Install the dependencies
+
 Use Linux with Python 3.9 or 3.10, a CUDA-enabled PyTorch environment, a C++
 compiler and a matching CUDA toolkit for the PVCNN kernels. The numerical
 dependencies used for the local checks are pinned in
@@ -95,6 +158,8 @@ git -C pvcnn checkout 476715b113f9c119f88003729bc6475285f78819
 
 For a PVCNN checkout elsewhere, set `PVCNN_ROOT` to its directory. Use a new
 feature cache for each distinct point dataset or HKS configuration.
+
+### Run the Pulpy3D fold-0 comparison
 
 ```sh
 python -m scase.precompute \
@@ -116,7 +181,9 @@ retraining, use the threshold from that run's `threshold.json` in the
 evaluation command. The example uses the threshold from the stored full-model
 fold-0 experiment.
 
-For ToothFairy3 S, precompute features from the dense single-tooth ROIs
+### Run the ToothFairy3 S comparison
+
+Precompute features from the dense single-tooth ROIs
 and the HDF5 file created by its builder.
 
 ```sh
@@ -134,6 +201,8 @@ python -m scase.precompute \
 to specify another location. For training, use the matching point file,
 metadata, split files, and `work/toothfairy-features` cache with
 `--arms B_RS`.
+
+### Model variants and validation
 
 All configurations share the two CBCT context connections, with the
 `RS_center` control retaining just the center-intensity channel at the
