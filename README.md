@@ -1,11 +1,13 @@
 <h1 align="center">SCaSE-Net</h1>
-<p align="center"><strong>Dental pulp segmentation on CBCT-derived point clouds</strong></p>
+<p align="center"><strong>Beyond Point Attributes</strong><br>
+Source-Anchored Relational and Spectral Encoding for Low-Contrast Dental Pulp Segmentation</p>
 <p align="center">
   <a href="#method">Method</a> ·
   <a href="#results">Results</a> ·
   <a href="#quick-start">Quick start</a> ·
-  <a href="#data-and-evaluation-protocol">Data</a> ·
-  <a href="#train-and-evaluate">Training</a>
+  <a href="docs/data-layout.md">Data preparation</a> ·
+  <a href="#train-and-evaluate">Training</a> ·
+  <a href="#related-projects">Related projects</a>
 </p>
 
 ## Method
@@ -23,6 +25,16 @@ The heat kernel signature (HKS) describes the connections around each point
 over several diffusion times. The shared CBCT encoder supplies features at the
 backbone input and again before classification, where it conditions the
 backbone features through CNF. [Model source](scase/model.py)
+
+<details>
+<summary><strong>See the three encoders in detail</strong></summary>
+
+![Local spatial–intensity relations, HKS graph encoding, CBCT neighborhood encoding, and their integration with the backbone and CNF](docs/assets/paper_fig03_encoding.png)
+
+*Paper Figure 3. The diagrams show what each encoder reads and how features
+from the same sampled position enter the model.*
+
+</details>
 
 ## Results
 
@@ -65,6 +77,13 @@ ASSD are measured on normalized point coordinates.
 | **RQ3** · What changes across ablations? | [Five-fold ablations](results/rq3_ablation.json) · [Matched validation-recall comparison](results/rq3_matched_recall.json) |
 
 ## Quick start
+
+| I want to… | Start here |
+| --- | --- |
+| Check the paper's numbers | Run the table command below with Python. |
+| Regenerate the RQ2 plots | Install Matplotlib and run the plotting command below. |
+| Train on my copy of the study data | [Prepare the input files](docs/data-layout.md), then [train and evaluate](#train-and-evaluate). |
+| Inspect a particular model or setting | Open the [repository map](#repository-map) or [compare the variants](#model-variants-and-validation). |
 
 Run from the repository root with Python 3.9 or later. Table 2 is rendered
 from the archived results using the Python standard library. Markdown output
@@ -112,14 +131,9 @@ Supply the following inputs to the training pipeline.
 | Source-group splits | `fold_0_train.csv`, `fold_0_val.csv`, and `fold_0_test.csv` (replace 0 for other folds), with `sample_idx`, `sample_id`, and `parent_case_id`. Use the study partitions for a direct numerical comparison. |
 | Original scans | NIfTI volumes in the grid used to define the crop bounds and point-to-voxel coordinates. |
 
-The [Pulpy3D builder](scripts/build_pulpy3d_all_pulp.py) converts the
-study's dense per-tooth NPZ export in `vis_npz/` into fixed-point HDF5 inputs
-and can transfer an existing split by `sample_id`. The
-[ToothFairy3 S builder](scripts/build_all_pulp_dataset.py) takes the
-study's dense ROI export, annotations, and split inputs. The builders'
-`--help` output specifies the intermediate directory layouts. The dataset
-providers' original archives need to be arranged into these ROI layouts
-before using the builders.
+The two builders start from dense single-tooth ROI exports. Follow the
+[data preparation guide](docs/data-layout.md) for the two folder layouts,
+builder commands, and the files passed to training and evaluation.
 
 ## Train and evaluate
 
@@ -145,12 +159,14 @@ feature cache for each distinct point dataset or HKS configuration.
 
 ```sh
 python -m scase.precompute \
-  --points data/pulpy_2class_train.h5 --metadata data/dataset_summary.json \
+  --points data/pulpy-fixed/pulpy_2class_train.h5 \
+  --metadata data/pulpy-fixed/dataset_summary.json \
   --output work/pulpy-features
 
 python -m scase.experiment \
-  --points data/pulpy_2class_train.h5 --metadata data/dataset_summary.json \
-  --splits data/splits --features work/pulpy-features --fold 0 \
+  --points data/pulpy-fixed/pulpy_2class_train.h5 \
+  --metadata data/pulpy-fixed/dataset_summary.json \
+  --splits data/pulpy-fixed/splits --features work/pulpy-features --fold 0 \
   --arms B_RP RS_center B_RS --output work/rq2-fold0
 
 python -m scase.evaluate work/rq2-fold0/B_RS/predictions.npz --threshold 0.45
@@ -170,13 +186,13 @@ and the HDF5 file created by its builder.
 
 ```sh
 python -m scase.precompute \
-  --points data/toothfairy3_S_all_pulp_8192.h5 \
-  --metadata data/sample_metadata.json \
-  --toothfairy-dense PATH_TO_DENSE_ROIS \
+  --points data/tf3-fixed/toothfairy3_S_all_pulp_8192.h5 \
+  --metadata data/tf3-fixed/sample_metadata.json \
+  --toothfairy-dense data/tf3-dense \
   --output work/toothfairy-features
 ```
 
-`PATH_TO_DENSE_ROIS` contains `imagesTr/` and `labelsTr/` for training,
+`data/tf3-dense/` contains `imagesTr/` and `labelsTr/` for training,
 `imagesVal/` and `labelsVal/` for validation, and `imagesTs/` and
 `labelsTs/` for testing. The command uses `corrected_dense/` next to
 `sample_metadata.json` for repaired crops. Use `--toothfairy-corrected`
@@ -186,12 +202,21 @@ metadata, split files, and `work/toothfairy-features` cache with
 
 ### Model variants and validation
 
-All configurations share the two CBCT context connections, with the
-`RS_center` control retaining just the center-intensity channel at the
-same two connections. `B_RP` replaces HKS with eight Fourier coordinate
-channels. Use `--arms B B_R B_S B_RS` for the model ablations. The main
-setting uses eight structural neighbors, a separate 16-neighbor HKS graph,
-and eight HKS diffusion times. The training seed is 42, training lasts 30
+All configurations share the backbone and the two CBCT context connections.
+The names in the first column can be passed to `--arms`.
+
+| Model | Local relations | Graph or position features | CBCT input |
+| --- | --- | --- | --- |
+| `B_RS` · SCaSE-Net | Yes | HKS | Full neighborhood |
+| `B_RP` | Yes | Fourier coordinates | Full neighborhood |
+| `RS_center` | Yes | HKS | Center gray value |
+| `B` | — | — | Full neighborhood |
+| `B_R` | Yes | — | Full neighborhood |
+| `B_S` | — | HKS | Full neighborhood |
+
+Use `--arms B B_R B_S B_RS` for the model ablations. The main setting uses
+eight structural neighbors, a separate 16-neighbor HKS graph, and eight HKS
+diffusion times. The training seed is 42, training lasts 30
 epochs, and the spectral projection starts at zero. Checkpoints are selected
 by validation `0.7 × Dice + 0.3 × IoU` at threshold 0.30. The classification
 threshold is then selected on validation across 0.10–0.50 in steps of 0.05
@@ -205,3 +230,27 @@ tooth, with thin recall restricted to teeth with thin reference points.
 Distance measures include teeth with both reference and predicted pulp
 points. The source-group bootstrap resamples whole groups to calculate
 intervals for paired differences.
+
+## Repository map
+
+| Location | Contents |
+| --- | --- |
+| [`scase/model.py`](scase/model.py) and [`scase/preprocessing.py`](scase/preprocessing.py) | Model definition, graph features, and CBCT descriptors |
+| [`scase/experiment.py`](scase/experiment.py) and [`scase/evaluate.py`](scase/evaluate.py) | Train and score the fixed-point experiments |
+| [`scripts/`](scripts/) | Build point datasets, render Table 2, and regenerate the RQ2 plots |
+| [`configs/`](configs/README.md) | RQ1 baseline settings and their application |
+| [`results/`](results/) | Fold-level aggregate metrics, sensitivity results, and paired estimates |
+
+## Related projects
+
+| Project | Role in this study |
+| --- | --- |
+| [Pulpy3D](https://github.com/mahmoudgamal0/Pulpy3D) · [Dataset access](https://ditto.ing.unimore.it/pulpy3d/) | Dental pulp annotations for the five-fold study |
+| [ToothFairy3](https://toothfairy3.grand-challenge.org/) · [Dataset access](https://ditto.ing.unimore.it/toothfairy3/) | Source dataset for the ToothFairy3 S single-tooth evaluation |
+| [PVCNN](https://github.com/mit-han-lab/pvcnn) | SCaSE-Net backbone and RQ1 comparison |
+| [Point Transformer V3](https://github.com/Pointcept/PointTransformerV3) | RQ1 point-cloud comparison |
+| [nnU-Net](https://github.com/MIC-DKFZ/nnUNet) | RQ1 native-volume comparison |
+
+For attribution, cite the upstream work for any datasets or implementations
+you reuse. You can reference an exact version of this repository using its
+[commit history](https://github.com/Geniusswz/SCaSE-Net/commits/main/).
