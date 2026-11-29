@@ -15,29 +15,9 @@ or background. For each position, it combines the spatial and intensity
 differences between neighboring points, the point's connectivity at multiple
 scales, and the voxel neighborhood in the original cone-beam CT (CBCT).
 
-```mermaid
-flowchart TD
-    points["Sampled points · xyz and intensity"]:::input
-    cbct["Original CBCT · voxel neighborhoods"]:::input
-    points --> raw["Point features"]:::raw
-    points --> local["Local spatial–intensity relations"]:::local
-    points --> hks["Multi-scale graph encoding · HKS"]:::hks
-    cbct --> context["Shared CBCT neighborhood encoder"]:::context
-    context --> raw
-    raw --> sum["Add point-aligned features"]:::stage
-    local --> sum
-    hks --> sum
-    sum --> backbone["PVCNN point–voxel backbone"]:::stage
-    backbone --> cnf["CBCT-conditioned feature fusion · CNF"]:::context
-    context --> cnf
-    cnf --> output["Per-point labels · pulp or background"]:::input
-    classDef input fill:#E7EFF8,stroke:#547999,color:#152D47
-    classDef raw fill:#F3F6FA,stroke:#71839A,color:#152D47
-    classDef local fill:#DBF1EA,stroke:#2C8C78,color:#103F35
-    classDef hks fill:#FFF0D9,stroke:#AA732C,color:#533712
-    classDef context fill:#EBE7F8,stroke:#7B61AD,color:#38275C
-    classDef stage fill:#E5EBF4,stroke:#5D7498,color:#1D3556
-```
+![SCaSE-Net architecture with single-tooth preprocessing, parallel local and spectral encoding, and point–voxel segmentation](docs/assets/paper_fig02_architecture.png)
+
+*Paper Figure 2. The dashed paths show where the shared CBCT neighborhood features enter the model.*
 
 The heat kernel signature (HKS) describes the connections around each point
 over several diffusion times. The shared CBCT encoder supplies features at the
@@ -60,7 +40,9 @@ recall by **2.90 percentage points**.
 > tooth samples. Reference annotations were used to retain all pulp points
 > when constructing the samples, including in the test split.
 
-![Paired differences between SCaSE-Net and the two representation controls for Dice, thin-structure recall, and normalized ASSD](docs/assets/rq2_paired_effects.png)
+![Paired differences between SCaSE-Net and the two representation controls for Dice, thin-structure recall, and normalized ASSD](docs/assets/paper_fig07_rq2.png)
+
+*Paper Figure 7. Paired differences on Pulpy3D fold 0 with 95% confidence intervals from source-group resampling.*
 
 <details>
 <summary><strong>Table 2 · Pulpy3D fold-0 representation controls</strong></summary>
