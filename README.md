@@ -31,7 +31,17 @@ distances (HD95 and ASSD) are defined on normalized point coordinates.
 The [results directory](results/) also records the RQ1 aggregate comparisons
 on Pulpy3D (five folds) and ToothFairy3 S (one fold), the RQ2 parameter
 scan, and the RQ3 Pulpy3D ablations (five folds plus the fold-0 matched
-validation-recall comparison).
+validation-recall comparison). Use [`scripts/plot_rq2.py`](scripts/plot_rq2.py)
+to plot the archived RQ2 contrasts and sensitivity scan. See the
+[baseline configuration guide](configs/README.md) for the RQ1 settings.
+
+```sh
+python -m pip install matplotlib
+python scripts/plot_rq2.py
+```
+
+The plotting command writes PDF and PNG figures to `work/rq2-figures/`.
+Use `--output` to specify another directory.
 
 ## Data and evaluation protocol
 
@@ -55,13 +65,13 @@ Supply the following inputs to the training pipeline.
 | Input | Format |
 | --- | --- |
 | Fixed point file | HDF5 with `data` shaped `[M, 8192, 4]` (normalized crop xyz, normalized center intensity) and `label` shaped `[M, 8192]` (background 0, pulp 1). |
-| Tooth metadata | JSON list in HDF5 order. Each row requires `sample_id`, `parent_case_id`, `image_path`, `bbox_min`, `bbox_max`, `spacing`, `center`, `scale`, `clip_p1`, `clip_p99`, `intensity_mu`, `intensity_sigma`, and `num_full_pulp`. The crop maximum is exclusive. `scale_mm` can optionally supply a physical scale for source-header distance outputs. |
+| Tooth metadata | JSON list in HDF5 order. For Pulpy3D, the fields are `sample_id`, `parent_case_id`, `image_path`, `bbox_min`, `bbox_max`, `spacing`, `center`, `scale`, `clip_p1`, `clip_p99`, `intensity_mu`, `intensity_sigma`, and `num_full_pulp`. The crop maximum is exclusive. For ToothFairy3 S, use `sample_metadata.json` emitted by its builder. |
 | Source-group splits | `fold_0_train.csv`, `fold_0_val.csv`, and `fold_0_test.csv` (replace 0 for other folds), with `sample_idx`, `sample_id`, and `parent_case_id`. Use the study partitions for a direct numerical comparison. |
 | Original scans | NIfTI volumes in the grid used to define the crop bounds and point-to-voxel coordinates. |
 
 The [Pulpy3D builder](scripts/build_pulpy3d_all_pulp.py) converts the
-study's dense single-tooth HDF5 ROI export into fixed-point inputs and can
-transfer an existing split by `sample_id`. The
+study's dense per-tooth NPZ export in `vis_npz/` into fixed-point HDF5 inputs
+and can transfer an existing split by `sample_id`. The
 [ToothFairy3 S builder](scripts/build_all_pulp_dataset.py) takes the
 study's dense ROI export, annotations, and split inputs. The builders'
 `--help` output specifies the intermediate directory layouts. The dataset
@@ -105,6 +115,25 @@ number of directory components after the original root. For an independent
 retraining, use the threshold from that run's `threshold.json` in the
 evaluation command. The example uses the threshold from the stored full-model
 fold-0 experiment.
+
+For ToothFairy3 S, precompute features from the dense single-tooth ROIs
+and the HDF5 file created by its builder.
+
+```sh
+python -m scase.precompute \
+  --points data/toothfairy3_S_all_pulp_8192.h5 \
+  --metadata data/sample_metadata.json \
+  --toothfairy-dense PATH_TO_DENSE_ROIS \
+  --output work/toothfairy-features
+```
+
+`PATH_TO_DENSE_ROIS` contains `imagesTr/` and `labelsTr/` for training,
+`imagesVal/` and `labelsVal/` for validation, and `imagesTs/` and
+`labelsTs/` for testing. The command uses `corrected_dense/` next to
+`sample_metadata.json` for repaired crops. Use `--toothfairy-corrected`
+to specify another location. For training, use the matching point file,
+metadata, split files, and `work/toothfairy-features` cache with
+`--arms B_RS`.
 
 All configurations share the two CBCT context connections, with the
 `RS_center` control retaining just the center-intensity channel at the
