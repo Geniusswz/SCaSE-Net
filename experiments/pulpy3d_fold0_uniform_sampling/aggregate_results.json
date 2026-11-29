@@ -1,0 +1,875 @@
+{
+  "fold": 0,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "test_teeth": 347,
+  "test_source_groups": 30,
+  "protocol": "FDI-coded reference pulp-instance bounding box plus 8 voxels. Once this label-defined box is fixed, draw 8192 voxels uniformly across the box without a class-based quota. The ROI localization therefore depends on a reference pulp annotation. Both models freshly trained 30 epochs, one fixed seed for train/validation, five paired sampling seeds for testing. Source-group bootstrap retains all draws per group.",
+  "configurations": {
+    "pvcnn": {
+      "threshold": 0.45000000000000007,
+      "best_epoch": 18,
+      "val_hybrid": 0.8570206331247712
+    },
+    "scase": {
+      "threshold": 0.30000000000000004,
+      "best_epoch": 22,
+      "val_hybrid": 0.8759380827609868
+    }
+  },
+  "pooled": {
+    "pvcnn": {
+      "micro_voxels": {
+        "coverage": 0.1583220400672175,
+        "roi_coverage": 0.1583974773671957,
+        "conditional_recall": 0.8578695596881328,
+        "roi_recall": 0.13588437416470717,
+        "roi_dice": 0.23240356712205334,
+        "whole_reference_recall": 0.13581965880139082,
+        "sampled_dice": 0.8291185167501436,
+        "sampled_precision": 0.802232132647227,
+        "thin_coverage": 0.1699552689539293,
+        "thin_roi_coverage": 0.1701929307973033,
+        "thin_conditional_recall": 0.7795190380761523,
+        "thin_roi_recall": 0.132668629702475
+      },
+      "macro_teeth": {
+        "coverage": 0.2181217553554848,
+        "roi_coverage": 0.21834180261123623,
+        "conditional_recall": 0.8564902659234539,
+        "roi_recall": 0.18910827817409354,
+        "roi_dice": 0.2866670454884839,
+        "whole_reference_recall": 0.18893109466202548,
+        "sampled_dice": 0.8177542759041527,
+        "sampled_precision": 0.7982243399630919,
+        "false_positives_per_tooth": 24.920461095100862,
+        "thin_coverage": 0.2177519072108884,
+        "thin_roi_coverage": 0.21810274201105861,
+        "thin_conditional_recall": 0.7556229889268313,
+        "thin_roi_recall": 0.1717910741189196
+      },
+      "counts": {
+        "reference_pulp": 1291330,
+        "reference_thin": 440410,
+        "reference_pulp_in_roi": 1290715,
+        "reference_thin_in_roi": 439795,
+        "sampled_pulp": 204446,
+        "sampled_thin": 74850,
+        "tp": 175388,
+        "thin_tp": 58347,
+        "fp": 43237
+      }
+    },
+    "scase": {
+      "micro_voxels": {
+        "coverage": 0.1583220400672175,
+        "roi_coverage": 0.1583974773671957,
+        "conditional_recall": 0.8652064603856275,
+        "roi_recall": 0.13704652072688395,
+        "roi_dice": 0.2351567973433057,
+        "whole_reference_recall": 0.13698125188758878,
+        "sampled_dice": 0.8460362973715614,
+        "sampled_precision": 0.8276972172700516,
+        "thin_coverage": 0.1699552689539293,
+        "thin_roi_coverage": 0.1701929307973033,
+        "thin_conditional_recall": 0.794629258517034,
+        "thin_roi_recall": 0.135240282404302
+      },
+      "macro_teeth": {
+        "coverage": 0.2181217553554848,
+        "roi_coverage": 0.21834180261123623,
+        "conditional_recall": 0.858447154635583,
+        "roi_recall": 0.18766301284996512,
+        "roi_dice": 0.2892576385757579,
+        "whole_reference_recall": 0.18748759793123806,
+        "sampled_dice": 0.8354925401233727,
+        "sampled_precision": 0.8275243648184517,
+        "false_positives_per_tooth": 21.223631123919308,
+        "thin_coverage": 0.2177519072108884,
+        "thin_roi_coverage": 0.21810274201105861,
+        "thin_conditional_recall": 0.7748195830084115,
+        "thin_roi_recall": 0.17254987284496956
+      },
+      "counts": {
+        "reference_pulp": 1291330,
+        "reference_thin": 440410,
+        "reference_pulp_in_roi": 1290715,
+        "reference_thin_in_roi": 439795,
+        "sampled_pulp": 204446,
+        "sampled_thin": 74850,
+        "tp": 176888,
+        "thin_tp": 59478,
+        "fp": 36823
+      }
+    }
+  },
+  "paired_scase_minus_pvcnn": {
+    "macro_teeth": {
+      "coverage": {
+        "delta": 0.0,
+        "ci95_source_bootstrap": [
+          0.0,
+          0.0
+        ]
+      },
+      "roi_coverage": {
+        "delta": 0.0,
+        "ci95_source_bootstrap": [
+          0.0,
+          0.0
+        ]
+      },
+      "conditional_recall": {
+        "delta": 0.001956888712129068,
+        "ci95_source_bootstrap": [
+          -0.0038625434601970957,
+          0.007035158885860919
+        ]
+      },
+      "roi_recall": {
+        "delta": -0.0014452653241284197,
+        "ci95_source_bootstrap": [
+          -0.003437275173249097,
+          9.544866999238844e-05
+        ]
+      },
+      "roi_dice": {
+        "delta": 0.0025905930872740512,
+        "ci95_source_bootstrap": [
+          0.0015595796870971166,
+          0.0037152244985819024
+        ]
+      },
+      "whole_reference_recall": {
+        "delta": -0.0014434967307874191,
+        "ci95_source_bootstrap": [
+          -0.0034361857021114124,
+          9.749555520124053e-05
+        ]
+      },
+      "sampled_dice": {
+        "delta": 0.01773826421921998,
+        "ci95_source_bootstrap": [
+          0.013496006121148657,
+          0.022443417368975357
+        ]
+      },
+      "sampled_precision": {
+        "delta": 0.029300024855359763,
+        "ci95_source_bootstrap": [
+          0.020374342490911752,
+          0.0398021404403581
+        ]
+      },
+      "false_positives_per_tooth": {
+        "delta": -3.696829971181554,
+        "ci95_source_bootstrap": [
+          -5.018305864523293,
+          -2.511013592080456
+        ]
+      },
+      "thin_coverage": {
+        "delta": 0.0,
+        "ci95_source_bootstrap": [
+          0.0,
+          0.0
+        ]
+      },
+      "thin_roi_coverage": {
+        "delta": 0.0,
+        "ci95_source_bootstrap": [
+          0.0,
+          0.0
+        ]
+      },
+      "thin_conditional_recall": {
+        "delta": 0.019196594081580143,
+        "ci95_source_bootstrap": [
+          0.009267992760890612,
+          0.02830662324142995
+        ]
+      },
+      "thin_roi_recall": {
+        "delta": 0.0007587987260499474,
+        "ci95_source_bootstrap": [
+          -0.001648344956300924,
+          0.002843958764076719
+        ]
+      }
+    },
+    "micro_voxels": {
+      "coverage": {
+        "delta": 0.0,
+        "ci95_source_bootstrap": [
+          0.0,
+          0.0
+        ]
+      },
+      "roi_coverage": {
+        "delta": 0.0,
+        "ci95_source_bootstrap": [
+          0.0,
+          0.0
+        ]
+      },
+      "conditional_recall": {
+        "delta": 0.007336900697494708,
+        "ci95_source_bootstrap": [
+          0.002335705189754894,
+          0.011503206328930815
+        ]
+      },
+      "roi_recall": {
+        "delta": 0.0011621465621767801,
+        "ci95_source_bootstrap": [
+          0.0003874380464859072,
+          0.0017837676210239112
+        ]
+      },
+      "roi_dice": {
+        "delta": 0.002753230221252345,
+        "ci95_source_bootstrap": [
+          0.0018961595495190157,
+          0.003544173867411717
+        ]
+      },
+      "whole_reference_recall": {
+        "delta": 0.001161593086197954,
+        "ci95_source_bootstrap": [
+          0.0003872670801693276,
+          0.0017829411292169803
+        ]
+      },
+      "sampled_dice": {
+        "delta": 0.0169177806214178,
+        "ci95_source_bootstrap": [
+          0.013139451769068961,
+          0.02124037805709424
+        ]
+      },
+      "sampled_precision": {
+        "delta": 0.025465084622824596,
+        "ci95_source_bootstrap": [
+          0.016733233374750998,
+          0.036573587194059655
+        ]
+      },
+      "thin_coverage": {
+        "delta": 0.0,
+        "ci95_source_bootstrap": [
+          0.0,
+          0.0
+        ]
+      },
+      "thin_roi_coverage": {
+        "delta": 0.0,
+        "ci95_source_bootstrap": [
+          0.0,
+          0.0
+        ]
+      },
+      "thin_conditional_recall": {
+        "delta": 0.015110220440881728,
+        "ci95_source_bootstrap": [
+          0.0050468408416317005,
+          0.02593113877344268
+        ]
+      },
+      "thin_roi_recall": {
+        "delta": 0.002571652701826993,
+        "ci95_source_bootstrap": [
+          0.0009420340989327565,
+          0.004099210154343649
+        ]
+      }
+    }
+  },
+  "per_seed": {
+    "pvcnn": {
+      "42": {
+        "micro_voxels": {
+          "coverage": 0.15921569234819916,
+          "roi_coverage": 0.15929155545569704,
+          "conditional_recall": 0.8600924124513619,
+          "roi_recall": 0.13700545821502036,
+          "roi_dice": 0.23404417238812145,
+          "whole_reference_recall": 0.13694020893187644,
+          "sampled_dice": 0.8301917795356917,
+          "sampled_precision": 0.802300258608956,
+          "thin_coverage": 0.17161281533116868,
+          "thin_roi_coverage": 0.17185279505224024,
+          "thin_conditional_recall": 0.7824159830643027,
+          "thin_roi_recall": 0.1344603735831467
+        },
+        "macro_teeth": {
+          "coverage": 0.2195081555409125,
+          "roi_coverage": 0.2197326547045714,
+          "conditional_recall": 0.8584522684121533,
+          "roi_recall": 0.1905214530961828,
+          "roi_dice": 0.2885764473512641,
+          "whole_reference_recall": 0.19033542515214585,
+          "sampled_dice": 0.8189354463335008,
+          "sampled_precision": 0.7977366197803227,
+          "false_positives_per_tooth": 25.11527377521614,
+          "thin_coverage": 0.22073784141771416,
+          "thin_roi_coverage": 0.22109094721771558,
+          "thin_conditional_recall": 0.7553076532774284,
+          "thin_roi_recall": 0.17378306450215988
+        },
+        "counts": {
+          "reference_pulp": 258266,
+          "reference_thin": 88082,
+          "reference_pulp_in_roi": 258143,
+          "reference_thin_in_roi": 87959,
+          "sampled_pulp": 41120,
+          "sampled_thin": 15116,
+          "tp": 35367,
+          "thin_tp": 11827,
+          "fp": 8715
+        }
+      },
+      "43": {
+        "micro_voxels": {
+          "coverage": 0.1578759883221175,
+          "roi_coverage": 0.15795121308731983,
+          "conditional_recall": 0.8563790650904989,
+          "roi_recall": 0.1352661121936291,
+          "roi_dice": 0.23141207891789436,
+          "whole_reference_recall": 0.1352016912795335,
+          "sampled_dice": 0.8273133285157499,
+          "sampled_precision": 0.8001558239189716,
+          "thin_coverage": 0.16996662201130763,
+          "thin_roi_coverage": 0.17020429973055629,
+          "thin_conditional_recall": 0.7803753924253557,
+          "thin_roi_recall": 0.13282324719471572
+        },
+        "macro_teeth": {
+          "coverage": 0.21782545726660804,
+          "roi_coverage": 0.21804974975698885,
+          "conditional_recall": 0.8552121867005983,
+          "roi_recall": 0.1890550134585738,
+          "roi_dice": 0.28617087166002986,
+          "whole_reference_recall": 0.18887376096313194,
+          "sampled_dice": 0.816018956678338,
+          "sampled_precision": 0.7958685440572353,
+          "false_positives_per_tooth": 25.13256484149856,
+          "thin_coverage": 0.2151923506299734,
+          "thin_roi_coverage": 0.21557335953273488,
+          "thin_conditional_recall": 0.7624616845528489,
+          "thin_roi_recall": 0.17140320933589567
+        },
+        "counts": {
+          "reference_pulp": 258266,
+          "reference_thin": 88082,
+          "reference_pulp_in_roi": 258143,
+          "reference_thin_in_roi": 87959,
+          "sampled_pulp": 40774,
+          "sampled_thin": 14971,
+          "tp": 34918,
+          "thin_tp": 11683,
+          "fp": 8721
+        }
+      },
+      "44": {
+        "micro_voxels": {
+          "coverage": 0.15858843208165224,
+          "roi_coverage": 0.15866399631212158,
+          "conditional_recall": 0.8591483959177694,
+          "roi_recall": 0.13631591792146214,
+          "roi_dice": 0.23303973509933776,
+          "whole_reference_recall": 0.13625099703406565,
+          "sampled_dice": 0.8297824677238695,
+          "sampled_precision": 0.8023576624028091,
+          "thin_coverage": 0.16788901251106922,
+          "thin_roi_coverage": 0.1681237849452586,
+          "thin_conditional_recall": 0.7795509872869895,
+          "thin_roi_recall": 0.13106106254050182
+        },
+        "macro_teeth": {
+          "coverage": 0.21795281071909017,
+          "roi_coverage": 0.21817309016500674,
+          "conditional_recall": 0.8577579045504601,
+          "roi_recall": 0.1889676094918065,
+          "roi_dice": 0.28680666829283485,
+          "whole_reference_recall": 0.18879372319696355,
+          "sampled_dice": 0.8180585230323948,
+          "sampled_precision": 0.7975441327486825,
+          "false_positives_per_tooth": 24.979827089337174,
+          "thin_coverage": 0.2149361468668617,
+          "thin_roi_coverage": 0.21526393628420687,
+          "thin_conditional_recall": 0.7549033987232626,
+          "thin_roi_recall": 0.16869032078095503
+        },
+        "counts": {
+          "reference_pulp": 258266,
+          "reference_thin": 88082,
+          "reference_pulp_in_roi": 258143,
+          "reference_thin_in_roi": 87959,
+          "sampled_pulp": 40958,
+          "sampled_thin": 14788,
+          "tp": 35189,
+          "thin_tp": 11528,
+          "fp": 8668
+        }
+      },
+      "45": {
+        "micro_voxels": {
+          "coverage": 0.15782952459866958,
+          "roi_coverage": 0.15790472722483276,
+          "conditional_recall": 0.8564594475246553,
+          "roi_recall": 0.13523899544051166,
+          "roi_dice": 0.23146232794971755,
+          "whole_reference_recall": 0.13517458744085556,
+          "sampled_dice": 0.8285019282112133,
+          "sampled_precision": 0.802311952749753,
+          "thin_coverage": 0.16983038532276742,
+          "thin_roi_coverage": 0.17006787253152036,
+          "thin_conditional_recall": 0.7757203021592353,
+          "thin_roi_recall": 0.1319251014677293
+        },
+        "macro_teeth": {
+          "coverage": 0.21750282757879283,
+          "roi_coverage": 0.21770809206011402,
+          "conditional_recall": 0.8546336822361441,
+          "roi_recall": 0.18817282321275855,
+          "roi_dice": 0.2856593890872261,
+          "whole_reference_recall": 0.1880121954991417,
+          "sampled_dice": 0.8171348192128435,
+          "sampled_precision": 0.799109174763622,
+          "false_positives_per_tooth": 24.78962536023055,
+          "thin_coverage": 0.21821726042318532,
+          "thin_roi_coverage": 0.21854666263245512,
+          "thin_conditional_recall": 0.7542627253682511,
+          "thin_roi_recall": 0.17232336277367616
+        },
+        "counts": {
+          "reference_pulp": 258266,
+          "reference_thin": 88082,
+          "reference_pulp_in_roi": 258143,
+          "reference_thin_in_roi": 87959,
+          "sampled_pulp": 40762,
+          "sampled_thin": 14959,
+          "tp": 34911,
+          "thin_tp": 11604,
+          "fp": 8602
+        }
+      },
+      "46": {
+        "micro_voxels": {
+          "coverage": 0.1581005629854491,
+          "roi_coverage": 0.15817589475600732,
+          "conditional_recall": 0.8572443181818182,
+          "roi_recall": 0.13559538705291252,
+          "roi_dice": 0.23205613951345314,
+          "whole_reference_recall": 0.13553080932062292,
+          "sampled_dice": 0.8297892515942441,
+          "sampled_precision": 0.8040382229981164,
+          "thin_coverage": 0.1704775095933335,
+          "thin_roi_coverage": 0.17071590172694096,
+          "thin_conditional_recall": 0.7795018646776771,
+          "thin_roi_recall": 0.13307336372628156
+        },
+        "macro_teeth": {
+          "coverage": 0.21781952567202054,
+          "roi_coverage": 0.21804542636950008,
+          "conditional_recall": 0.8563952877179135,
+          "roi_recall": 0.18882449161114598,
+          "roi_dice": 0.28612185105106436,
+          "whole_reference_recall": 0.1886403684987444,
+          "sampled_dice": 0.8186236342636871,
+          "sampled_precision": 0.8008632284655978,
+          "false_positives_per_tooth": 24.585014409221902,
+          "thin_coverage": 0.21967593671670763,
+          "thin_roi_coverage": 0.22003880438818046,
+          "thin_conditional_recall": 0.7530165480857166,
+          "thin_roi_recall": 0.17275541320191126
+        },
+        "counts": {
+          "reference_pulp": 258266,
+          "reference_thin": 88082,
+          "reference_pulp_in_roi": 258143,
+          "reference_thin_in_roi": 87959,
+          "sampled_pulp": 40832,
+          "sampled_thin": 15016,
+          "tp": 35003,
+          "thin_tp": 11705,
+          "fp": 8531
+        }
+      }
+    },
+    "scase": {
+      "42": {
+        "micro_voxels": {
+          "coverage": 0.15921569234819916,
+          "roi_coverage": 0.15929155545569704,
+          "conditional_recall": 0.8686527237354086,
+          "roi_recall": 0.1383690435146411,
+          "roi_dice": 0.23717323028093729,
+          "whole_reference_recall": 0.13830314481968203,
+          "sampled_dice": 0.848603637313947,
+          "sampled_precision": 0.8294591644799479,
+          "thin_coverage": 0.17161281533116868,
+          "thin_roi_coverage": 0.17185279505224024,
+          "thin_conditional_recall": 0.795845461762371,
+          "thin_roi_recall": 0.13676826703350425
+        },
+        "macro_teeth": {
+          "coverage": 0.2195081555409125,
+          "roi_coverage": 0.2197326547045714,
+          "conditional_recall": 0.860851830467062,
+          "roi_recall": 0.18921386740609317,
+          "roi_dice": 0.29137166677046744,
+          "whole_reference_recall": 0.18903447664976916,
+          "sampled_dice": 0.8370105084027148,
+          "sampled_precision": 0.8277431644776273,
+          "false_positives_per_tooth": 21.164265129683,
+          "thin_coverage": 0.22073784141771416,
+          "thin_roi_coverage": 0.22109094721771558,
+          "thin_conditional_recall": 0.7748919979335086,
+          "thin_roi_recall": 0.17429227500772673
+        },
+        "counts": {
+          "reference_pulp": 258266,
+          "reference_thin": 88082,
+          "reference_pulp_in_roi": 258143,
+          "reference_thin_in_roi": 87959,
+          "sampled_pulp": 41120,
+          "sampled_thin": 15116,
+          "tp": 35719,
+          "thin_tp": 12030,
+          "fp": 7344
+        }
+      },
+      "43": {
+        "micro_voxels": {
+          "coverage": 0.1578759883221175,
+          "roi_coverage": 0.15795121308731983,
+          "conditional_recall": 0.8624368470103497,
+          "roi_recall": 0.136222946196488,
+          "roi_dice": 0.23392260231827178,
+          "whole_reference_recall": 0.1361580695871698,
+          "sampled_dice": 0.844439641716495,
+          "sampled_precision": 0.8271782085058337,
+          "thin_coverage": 0.16996662201130763,
+          "thin_roi_coverage": 0.17020429973055629,
+          "thin_conditional_recall": 0.7946028989379467,
+          "thin_roi_recall": 0.1352448299776032
+        },
+        "macro_teeth": {
+          "coverage": 0.21782545726660804,
+          "roi_coverage": 0.21804974975698885,
+          "conditional_recall": 0.856099658671019,
+          "roi_recall": 0.18737520536830268,
+          "roi_dice": 0.2887012704661309,
+          "whole_reference_recall": 0.18719188259262295,
+          "sampled_dice": 0.834335726448207,
+          "sampled_precision": 0.8272720895474056,
+          "false_positives_per_tooth": 21.172910662824208,
+          "thin_coverage": 0.2151923506299734,
+          "thin_roi_coverage": 0.21557335953273488,
+          "thin_conditional_recall": 0.7772214035900652,
+          "thin_roi_recall": 0.17133951723784918
+        },
+        "counts": {
+          "reference_pulp": 258266,
+          "reference_thin": 88082,
+          "reference_pulp_in_roi": 258143,
+          "reference_thin_in_roi": 87959,
+          "sampled_pulp": 40774,
+          "sampled_thin": 14971,
+          "tp": 35165,
+          "thin_tp": 11896,
+          "fp": 7347
+        }
+      },
+      "44": {
+        "micro_voxels": {
+          "coverage": 0.15858843208165224,
+          "roi_coverage": 0.15866399631212158,
+          "conditional_recall": 0.866863616387519,
+          "roi_recall": 0.13754004563362168,
+          "roi_dice": 0.23591754015847438,
+          "whole_reference_recall": 0.13747454175152748,
+          "sampled_dice": 0.8472735950363919,
+          "sampled_precision": 0.8285494259311117,
+          "thin_coverage": 0.16788901251106922,
+          "thin_roi_coverage": 0.1681237849452586,
+          "thin_conditional_recall": 0.7969975655937246,
+          "thin_roi_recall": 0.133994247319774
+        },
+        "macro_teeth": {
+          "coverage": 0.21795281071909017,
+          "roi_coverage": 0.21817309016500674,
+          "conditional_recall": 0.8613537070393252,
+          "roi_recall": 0.18806576319945614,
+          "roi_dice": 0.2896670849181116,
+          "whole_reference_recall": 0.18789153590012764,
+          "sampled_dice": 0.836926519097282,
+          "sampled_precision": 0.8274109158459447,
+          "false_positives_per_tooth": 21.172910662824208,
+          "thin_coverage": 0.2149361468668617,
+          "thin_roi_coverage": 0.21526393628420687,
+          "thin_conditional_recall": 0.77560159890286,
+          "thin_roi_recall": 0.17039906298409735
+        },
+        "counts": {
+          "reference_pulp": 258266,
+          "reference_thin": 88082,
+          "reference_pulp_in_roi": 258143,
+          "reference_thin_in_roi": 87959,
+          "sampled_pulp": 40958,
+          "sampled_thin": 14788,
+          "tp": 35505,
+          "thin_tp": 11786,
+          "fp": 7347
+        }
+      },
+      "45": {
+        "micro_voxels": {
+          "coverage": 0.15782952459866958,
+          "roi_coverage": 0.15790472722483276,
+          "conditional_recall": 0.8623718168882784,
+          "roi_recall": 0.136172586512127,
+          "roi_dice": 0.2337770299703057,
+          "whole_reference_recall": 0.13610773388676792,
+          "sampled_dice": 0.8434793041391722,
+          "sampled_precision": 0.8253968253968254,
+          "thin_coverage": 0.16983038532276742,
+          "thin_roi_coverage": 0.17006787253152036,
+          "thin_conditional_recall": 0.7916304565813223,
+          "thin_roi_recall": 0.1346309075819416
+        },
+        "macro_teeth": {
+          "coverage": 0.21750282757879283,
+          "roi_coverage": 0.21770809206011402,
+          "conditional_recall": 0.8546949929372022,
+          "roi_recall": 0.18621230243180478,
+          "roi_dice": 0.2873522303348948,
+          "whole_reference_recall": 0.18605269239627692,
+          "sampled_dice": 0.8327362464071769,
+          "sampled_precision": 0.8262992376312851,
+          "false_positives_per_tooth": 21.429394812680115,
+          "thin_coverage": 0.21821726042318532,
+          "thin_roi_coverage": 0.21854666263245512,
+          "thin_conditional_recall": 0.772064788132057,
+          "thin_roi_recall": 0.17259401116546455
+        },
+        "counts": {
+          "reference_pulp": 258266,
+          "reference_thin": 88082,
+          "reference_pulp_in_roi": 258143,
+          "reference_thin_in_roi": 87959,
+          "sampled_pulp": 40762,
+          "sampled_thin": 14959,
+          "tp": 35152,
+          "thin_tp": 11842,
+          "fp": 7436
+        }
+      },
+      "46": {
+        "micro_voxels": {
+          "coverage": 0.1581005629854491,
+          "roi_coverage": 0.15817589475600732,
+          "conditional_recall": 0.8656690830721003,
+          "roi_recall": 0.1369279817775419,
+          "roi_dice": 0.23498947942254828,
+          "whole_reference_recall": 0.13686276939279657,
+          "sampled_dice": 0.8463509242409731,
+          "sampled_precision": 0.8278761476484917,
+          "thin_coverage": 0.1704775095933335,
+          "thin_roi_coverage": 0.17071590172694096,
+          "thin_conditional_recall": 0.7940863079381992,
+          "thin_roi_recall": 0.135563160108687
+        },
+        "macro_teeth": {
+          "coverage": 0.21781952567202054,
+          "roi_coverage": 0.21804542636950008,
+          "conditional_recall": 0.8592355840633064,
+          "roi_recall": 0.1874479258441689,
+          "roi_dice": 0.28919594038918467,
+          "whole_reference_recall": 0.18726740211739362,
+          "sampled_dice": 0.8364537002614832,
+          "sampled_precision": 0.8288964165899952,
+          "false_positives_per_tooth": 21.178674351585013,
+          "thin_coverage": 0.21967593671670763,
+          "thin_roi_coverage": 0.22003880438818046,
+          "thin_conditional_recall": 0.7743605512777748,
+          "thin_roi_recall": 0.17412449782970998
+        },
+        "counts": {
+          "reference_pulp": 258266,
+          "reference_thin": 88082,
+          "reference_pulp_in_roi": 258143,
+          "reference_thin_in_roi": 87959,
+          "sampled_pulp": 40832,
+          "sampled_thin": 15016,
+          "tp": 35347,
+          "thin_tp": 11924,
+          "fp": 7349
+        }
+      }
+    }
+  },
+  "paired_deltas_per_seed": {
+    "42": {
+      "macro_teeth": {
+        "coverage": 0.0,
+        "roi_coverage": 0.0,
+        "conditional_recall": 0.002399562054908766,
+        "roi_recall": -0.0013075856900896243,
+        "roi_dice": 0.002795219419203354,
+        "whole_reference_recall": -0.001300948502376692,
+        "sampled_dice": 0.018075062069214054,
+        "sampled_precision": 0.03000654469730457,
+        "false_positives_per_tooth": -3.9510086455331397,
+        "thin_coverage": 0.0,
+        "thin_roi_coverage": 0.0,
+        "thin_conditional_recall": 0.019584344656080166,
+        "thin_roi_recall": 0.0005092105055668483
+      },
+      "micro_voxels": {
+        "coverage": 0.0,
+        "roi_coverage": 0.0,
+        "conditional_recall": 0.008560311284046662,
+        "roi_recall": 0.0013635852996207454,
+        "roi_dice": 0.0031290578928158397,
+        "whole_reference_recall": 0.0013629358878055886,
+        "sampled_dice": 0.01841185777825527,
+        "sampled_precision": 0.0271589058709919,
+        "thin_coverage": 0.0,
+        "thin_roi_coverage": 0.0,
+        "thin_conditional_recall": 0.01342947869806832,
+        "thin_roi_recall": 0.002307893450357562
+      }
+    },
+    "43": {
+      "macro_teeth": {
+        "coverage": 0.0,
+        "roi_coverage": 0.0,
+        "conditional_recall": 0.0008874719704207168,
+        "roi_recall": -0.0016798080902711288,
+        "roi_dice": 0.002530398806101064,
+        "whole_reference_recall": -0.0016818783705089824,
+        "sampled_dice": 0.018316769769868957,
+        "sampled_precision": 0.031403545490170326,
+        "false_positives_per_tooth": -3.959654178674352,
+        "thin_coverage": 0.0,
+        "thin_roi_coverage": 0.0,
+        "thin_conditional_recall": 0.01475971903721629,
+        "thin_roi_recall": -6.369209804649167e-05
+      },
+      "micro_voxels": {
+        "coverage": 0.0,
+        "roi_coverage": 0.0,
+        "conditional_recall": 0.0060577819198508465,
+        "roi_recall": 0.0009568340028588973,
+        "roi_dice": 0.0025105234003774124,
+        "whole_reference_recall": 0.000956378307636313,
+        "sampled_dice": 0.01712631320074509,
+        "sampled_precision": 0.027022384586862125,
+        "thin_coverage": 0.0,
+        "thin_roi_coverage": 0.0,
+        "thin_conditional_recall": 0.01422750651259097,
+        "thin_roi_recall": 0.0024215827828874825
+      }
+    },
+    "44": {
+      "macro_teeth": {
+        "coverage": 0.0,
+        "roi_coverage": 0.0,
+        "conditional_recall": 0.003595802488865152,
+        "roi_recall": -0.0009018462923503501,
+        "roi_dice": 0.0028604166252767516,
+        "whole_reference_recall": -0.0009021872968359157,
+        "sampled_dice": 0.018867996064887205,
+        "sampled_precision": 0.029866783097262206,
+        "false_positives_per_tooth": -3.8069164265129665,
+        "thin_coverage": 0.0,
+        "thin_roi_coverage": 0.0,
+        "thin_conditional_recall": 0.020698200179597337,
+        "thin_roi_recall": 0.0017087422031423216
+      },
+      "micro_voxels": {
+        "coverage": 0.0,
+        "roi_coverage": 0.0,
+        "conditional_recall": 0.007715220469749595,
+        "roi_recall": 0.001224127712159545,
+        "roi_dice": 0.0028778050591366233,
+        "whole_reference_recall": 0.001223544717461833,
+        "sampled_dice": 0.017491127312522337,
+        "sampled_precision": 0.026191763528302547,
+        "thin_coverage": 0.0,
+        "thin_roi_coverage": 0.0,
+        "thin_conditional_recall": 0.017446578306735128,
+        "thin_roi_recall": 0.00293318477927218
+      }
+    },
+    "45": {
+      "macro_teeth": {
+        "coverage": 0.0,
+        "roi_coverage": 0.0,
+        "conditional_recall": 6.131070105808156e-05,
+        "roi_recall": -0.0019605207809537673,
+        "roi_dice": 0.0016928412476687194,
+        "whole_reference_recall": -0.0019595031028647736,
+        "sampled_dice": 0.01560142719433344,
+        "sampled_precision": 0.027190062867663123,
+        "false_positives_per_tooth": -3.360230547550433,
+        "thin_coverage": 0.0,
+        "thin_roi_coverage": 0.0,
+        "thin_conditional_recall": 0.017802062763805915,
+        "thin_roi_recall": 0.00027064839178839173
+      },
+      "micro_voxels": {
+        "coverage": 0.0,
+        "roi_coverage": 0.0,
+        "conditional_recall": 0.005912369363623049,
+        "roi_recall": 0.0009335910716153362,
+        "roi_dice": 0.002314702020588144,
+        "whole_reference_recall": 0.0009331464459123584,
+        "sampled_dice": 0.014977375927958891,
+        "sampled_precision": 0.023084872647072374,
+        "thin_coverage": 0.0,
+        "thin_roi_coverage": 0.0,
+        "thin_conditional_recall": 0.015910154422086986,
+        "thin_roi_recall": 0.0027058061142123113
+      }
+    },
+    "46": {
+      "macro_teeth": {
+        "coverage": 0.0,
+        "roi_coverage": 0.0,
+        "conditional_recall": 0.0028402963453928454,
+        "roi_recall": -0.0013765657669770892,
+        "roi_dice": 0.0030740893381203116,
+        "whole_reference_recall": -0.0013729663813507875,
+        "sampled_dice": 0.01783006599779613,
+        "sampled_precision": 0.02803318812439748,
+        "false_positives_per_tooth": -3.406340057636889,
+        "thin_coverage": 0.0,
+        "thin_roi_coverage": 0.0,
+        "thin_conditional_recall": 0.021344003192058203,
+        "thin_roi_recall": 0.0013690846277987223
+      },
+      "micro_voxels": {
+        "coverage": 0.0,
+        "roi_coverage": 0.0,
+        "conditional_recall": 0.0084247648902821,
+        "roi_recall": 0.0013325947246293768,
+        "roi_dice": 0.0029333399090951395,
+        "whole_reference_recall": 0.001331960072173649,
+        "sampled_dice": 0.01656167264672903,
+        "sampled_precision": 0.023837924650375264,
+        "thin_coverage": 0.0,
+        "thin_roi_coverage": 0.0,
+        "thin_conditional_recall": 0.014584443260522106,
+        "thin_roi_recall": 0.0024897963824054292
+      }
+    }
+  }
+}

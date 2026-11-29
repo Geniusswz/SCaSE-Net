@@ -79,6 +79,13 @@ ASSD are measured on normalized point coordinates.
 | **RQ1** · Overall comparison | [Main results](results/rq1_main.json) · [Baseline settings](configs/README.md) |
 | **RQ2** · Which evidence helps? | [Table 2 and paired estimates](results/rq2_table2.json) · [Parameter scan](results/rq2_sensitivity.json) |
 | **RQ3** · What changes across ablations? | [Five-fold ablations](results/rq3_ablation.json) · [Matched validation-recall comparison](results/rq3_matched_recall.json) |
+| **Supplement** · How do coverage and classification contribute under uniform sampling? | [Pulpy3D fold-0 protocol, results, and reproduction command](experiments/pulpy3d_fold0_uniform_sampling/README.md) · [Supplementary figure](experiments/pulpy3d_fold0_uniform_sampling/supplementary_figure.png) |
+
+In the [fold-0 uniform-sampling experiment](experiments/pulpy3d_fold0_uniform_sampling/README.md),
+both models used the same five draws from ROIs defined by reference pulp
+instances. SCaSE-Net improved recall of sampled thin structures by **1.92
+percentage points** and reduced background false positives by **3.70 points
+per tooth** relative to PVCNN, using tooth-weighted averages.
 
 ## Quick start
 
