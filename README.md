@@ -10,21 +10,25 @@ Source-Anchored Relational and Spectral Encoding for Low-Contrast Dental Pulp Se
   <a href="#related-projects">Related projects</a>
 </p>
 
+Thank you for your interest in SCaSE-Net. We share the implementation,
+experiment settings, and summary results here to help you explore the method
+and reproduce the reported comparisons.
+
 ## Method
 
 SCaSE-Net predicts whether each sampled position inside a tooth belongs to pulp
-or background. For each position, it combines the spatial and intensity
-differences between neighboring points, the point's connectivity at multiple
-scales, and the voxel neighborhood in the original cone-beam CT (CBCT).
+or background. To make that decision, it uses spatial and intensity
+differences between nearby points, the connections around each point at several
+scales, and its voxel neighborhood in the original cone-beam CT (CBCT) image.
 
 ![SCaSE-Net architecture with single-tooth preprocessing, parallel local and spectral encoding, and point–voxel segmentation](docs/assets/paper_fig02_architecture.png)
 
 *Paper Figure 2. The dashed paths show where the shared CBCT neighborhood features enter the model.*
 
-The heat kernel signature (HKS) describes the connections around each point
-over several diffusion times. The shared CBCT encoder supplies features at the
-backbone input and again before classification, where it conditions the
-backbone features through CNF. [Model source](scase/model.py)
+The heat kernel signature (HKS) captures graph connections over several
+diffusion times. A shared CBCT encoder supplies neighborhood features at the
+backbone input and again before classification. At the second stage, the CNF
+module uses those features to adjust the backbone output. [Model source](scase/model.py)
 
 <details>
 <summary><strong>See the three encoders in detail</strong></summary>
@@ -43,10 +47,10 @@ from the same sampled position enter the model.*
 | Pulpy3D | **89.70%** | Five source-grouped folds |
 | ToothFairy3 S | **96.60%** | One held-out fold |
 
-On Pulpy3D fold 0, HKS improved Dice by **2.45 percentage points** relative
-to equally wide Fourier coordinate features. Using the original CBCT
-neighborhood in place of the center intensity improved thin-structure
-recall by **2.90 percentage points**.
+On Pulpy3D fold 0, replacing the Fourier coordinate encoding with HKS at the
+same feature width increased Dice by **2.45 percentage points**. In a separate
+comparison, using the original CBCT neighborhood in place of the center
+intensity increased thin-structure recall by **2.90 percentage points**.
 
 > **Evaluation scope.** These results measure per-point classification on fixed
 > tooth samples. Reference annotations were used to retain all pulp points
@@ -78,40 +82,40 @@ ASSD are measured on normalized point coordinates.
 
 ## Quick start
 
-| I want to… | Start here |
+| If you'd like to… | Start here |
 | --- | --- |
-| Check the paper's numbers | Run the table command below with Python. |
-| Regenerate the RQ2 plots | Install Matplotlib and run the plotting command below. |
-| Train on my copy of the study data | [Prepare the input files](docs/data-layout.md), then [train and evaluate](#train-and-evaluate). |
-| Inspect a particular model or setting | Open the [repository map](#repository-map) or [compare the variants](#model-variants-and-validation). |
+| Check the reported results | Generate Table 2 with the Python command below. |
+| Regenerate the RQ2 plots | Use the Matplotlib commands below. |
+| Run the experiments on your copy of the data | [Prepare the input files](docs/data-layout.md), then [train and evaluate](#train-and-evaluate). |
+| Find a model or its settings | Browse the [repository map](#repository-map) or [compare the variants](#model-variants-and-validation). |
 
-Run from the repository root with Python 3.9 or later. Table 2 is rendered
-from the archived results using the Python standard library. Markdown output
-includes the paired 95% source-group bootstrap intervals.
+With Python 3.9 or later, you can generate Table 2 from the archived results
+by running either command in the repository root. The Markdown output
+includes the paired 95% intervals from resampling source groups.
 
 ```sh
 python scripts/reproduce_table2.py
 python scripts/reproduce_table2.py --format csv
 ```
 
-To generate the RQ2 paired comparison and sensitivity plots, install
-Matplotlib and run the plotting script.
+The following commands generate the RQ2 paired comparison and sensitivity
+plots.
 
 ```sh
 python -m pip install matplotlib
 python scripts/plot_rq2.py
 ```
 
-The plotting command writes PDF and PNG figures to `work/rq2-figures/`.
-Use `--output` to specify another directory.
+The plots are saved as PDF and PNG files in `work/rq2-figures/`.
+You can set `--output` to save them elsewhere.
 
 ## Data and evaluation protocol
 
-Dataset access is managed by the [Pulpy3D](https://ditto.ing.unimore.it/pulpy3d/)
-and [ToothFairy3](https://ditto.ing.unimore.it/toothfairy3/) providers. This
-repository contains source code and aggregate results. Use your authorized
-data copy and keep volumes, identifiers, prediction files, and checkpoints in
-local working directories.
+The [Pulpy3D](https://ditto.ing.unimore.it/pulpy3d/) and
+[ToothFairy3](https://ditto.ing.unimore.it/toothfairy3/) providers explain
+how to request dataset access. When running the experiments, please keep
+your data, identifiers, predictions, and checkpoints in local working
+directories.
 
 For each tooth ROI, the study retained all annotated pulp voxels and sampled
 background voxels to fill a fixed 8,192-point budget. This reference-assisted
@@ -122,7 +126,7 @@ classification conditional on the supplied point set. For a clinical or
 label-free CBCT workflow, sampling and pulp coverage require separate
 evaluation.
 
-Supply the following inputs to the training pipeline.
+The training pipeline uses the files below.
 
 | Input | Format |
 | --- | --- |
@@ -131,20 +135,20 @@ Supply the following inputs to the training pipeline.
 | Source-group splits | `fold_0_train.csv`, `fold_0_val.csv`, and `fold_0_test.csv` (replace 0 for other folds), with `sample_idx`, `sample_id`, and `parent_case_id`. Use the study partitions for a direct numerical comparison. |
 | Original scans | NIfTI volumes in the grid used to define the crop bounds and point-to-voxel coordinates. |
 
-The two builders start from dense single-tooth ROI exports. Follow the
-[data preparation guide](docs/data-layout.md) for the two folder layouts,
-builder commands, and the files passed to training and evaluation.
+Both builders start from dense single-tooth region exports. The
+[data preparation guide](docs/data-layout.md) walks through each dataset's
+folder layout and shows how to prepare the files used for training and
+evaluation.
 
 ## Train and evaluate
 
 ### Install the dependencies
 
-Use Linux with Python 3.9 or 3.10, a CUDA-enabled PyTorch environment, a C++
-compiler and a matching CUDA toolkit for the PVCNN kernels. The numerical
-dependencies used for the local checks are pinned in
-[`requirements.txt`](requirements.txt). The release uses the official
-[PVCNN](https://github.com/mit-han-lab/pvcnn) backbone as an external
-dependency.
+Training requires Linux, Python 3.9 or 3.10, CUDA-enabled PyTorch, a C++
+compiler, and a matching CUDA toolkit. Once your environment is ready,
+install the pinned numerical dependencies and check out the official
+[PVCNN](https://github.com/mit-han-lab/pvcnn) backbone at the version below.
+[`requirements.txt`](requirements.txt)
 
 ```sh
 python -m pip install -r requirements.txt
@@ -152,8 +156,9 @@ git clone https://github.com/mit-han-lab/pvcnn.git pvcnn
 git -C pvcnn checkout 476715b113f9c119f88003729bc6475285f78819
 ```
 
-For a PVCNN checkout elsewhere, set `PVCNN_ROOT` to its directory. Use a new
-feature cache for each distinct point dataset or HKS configuration.
+If you already have the matching PVCNN checkout, you can set `PVCNN_ROOT`
+to its directory. Each point dataset and HKS configuration needs its own
+feature cache.
 
 ### Run the Pulpy3D fold-0 comparison
 
@@ -172,17 +177,16 @@ python -m scase.experiment \
 python -m scase.evaluate work/rq2-fold0/B_RS/predictions.npz --threshold 0.45
 ```
 
-When paths in the metadata refer to the original data machine, use
-`--image-root` to rebase them. `--strip-image-parts` drops a specified
-number of directory components after the original root. For an independent
-retraining, use the threshold from that run's `threshold.json` in the
-evaluation command. The example uses the threshold from the stored full-model
-fold-0 experiment.
+If the metadata paths point to another machine, you can set `--image-root`
+to your local root. When the old path includes extra directories,
+`--strip-image-parts` removes that many components after the original root.
+The example uses the recorded full-model threshold for fold 0. For a new
+training run, use the threshold saved in that run's `threshold.json`.
 
 ### Run the ToothFairy3 S comparison
 
-Precompute features from the dense single-tooth ROIs
-and the HDF5 file created by its builder.
+Once the builder has created the HDF5 file, the command below precomputes
+features from the dense single-tooth regions.
 
 ```sh
 python -m scase.precompute \
@@ -251,6 +255,8 @@ intervals for paired differences.
 | [Point Transformer V3](https://github.com/Pointcept/PointTransformerV3) | RQ1 point-cloud comparison |
 | [nnU-Net](https://github.com/MIC-DKFZ/nnUNet) | RQ1 native-volume comparison |
 
-For attribution, cite the upstream work for any datasets or implementations
-you reuse. You can reference an exact version of this repository using its
-[commit history](https://github.com/Geniusswz/SCaSE-Net/commits/main/).
+We thank the teams behind these projects for making their datasets and
+implementations available. If you use any of these resources, please cite
+the corresponding original work. You can also cite a specific commit to
+identify the version of SCaSE-Net used in your experiments.
+[SCaSE-Net commit history](https://github.com/Geniusswz/SCaSE-Net/commits/main/)

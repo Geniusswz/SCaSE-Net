@@ -1,19 +1,20 @@
 # Data preparation
 
-SCaSE-Net takes a fixed set of 8,192 points from each single-tooth region.
-Each point contains normalized coordinates and a CBCT intensity. A feature
-cache adds the original-image neighborhood, heat kernel signature (HKS),
-and the thin-structure mask used for training and evaluation.
+This guide shows how to turn single-tooth exports into the files SCaSE-Net
+uses. The model takes 8,192 points per tooth, each with normalized
+coordinates and a CBCT intensity. A feature cache stores the original-image
+neighborhood features, heat kernel signature (HKS), and thin-structure mask
+used during training and evaluation.
 
-Both builders expect **single-tooth exports** prepared from authorized local
-copies of the datasets. Obtain the source volumes and annotations from the
+To get started, you'll need **single-tooth exports** from your authorized
+copy of the dataset. Download information is available from the
 [Pulpy3D](https://ditto.ing.unimore.it/pulpy3d/) and
 [ToothFairy3](https://ditto.ing.unimore.it/toothfairy3/) providers.
 
 ## Pulpy3D
 
-Place the dense NPZ export and the study split CSVs in separate directories.
-The tree below shows an example. Names in angle brackets describe a sample ID.
+You can organize the dense NPZ export and the study split CSVs as shown
+below. Replace `<sample_id>` with the corresponding ID from your metadata.
 
 ```text
 data/
@@ -30,7 +31,7 @@ data/
 
 Each NPZ supplies `xyz_norm_full`, `intensity_full`, `label_full`,
 `sample_id`, and `parent_case_id`. The metadata list and the split CSVs
-must agree on the sample IDs, source-group IDs, and row indices. The metadata
+use the same sample IDs, source-group IDs, and row indices. The metadata
 also records the full voxel and pulp counts, the image path, crop bounds,
 spacing, coordinate normalization, and intensity normalization for each
 tooth.
@@ -46,16 +47,16 @@ python -m scase.precompute \
 ```
 
 The builder creates `data/pulpy-fixed/` with the point HDF5, metadata,
-splits, and `quality_check.json`. Use `data/pulpy-fixed/splits` for
-`--splits` at training time. The precompute command loads the NIfTI volumes
-at the paths in the metadata. Use `--image-root` and, when appropriate,
-`--strip-image-parts` to rebase those paths on a different machine.
+splits, and `quality_check.json`. For training, set `--splits` to
+`data/pulpy-fixed/splits`. The precompute command finds NIfTI volumes using
+the paths in the metadata. If those paths refer to another machine, you can
+adjust them with `--image-root` and, when needed, `--strip-image-parts`.
 
 ## ToothFairy3 S
 
-Prepare the single-tooth source metadata and the dense image and label crops
-for each partition. The builder uses the ToothFairy3 archive to repair
-single-tooth crops with pulp voxels outside the original crop.
+For ToothFairy3 S, the layout below shows how to arrange the source metadata
+and dense image and label crops for each split. The builder uses the
+ToothFairy3 archive to recover any pulp voxels outside a single-tooth crop.
 
 ```text
 data/
@@ -93,7 +94,7 @@ The builder saves repaired crops in `data/tf3-fixed/corrected_dense/` when
 applicable. Pass `data/tf3-fixed/splits` to `--splits` and
 `work/toothfairy-features` to `--features` when training.
 
-## The files consumed by an experiment
+## Experiment inputs
 
 | Input | Expected layout |
 | --- | --- |
@@ -108,5 +109,5 @@ groups within each fold. Comparing with the archived scores requires the same
 dataset versions and partitions. Use a new cache directory when the
 underlying data or HKS setting changes.
 
-Go to the [training and evaluation commands](../README.md#train-and-evaluate)
-once the point files, cache, and splits are ready.
+Once the point files, cache, and splits are ready, you can continue with
+the [training and evaluation commands](../README.md#train-and-evaluate).
