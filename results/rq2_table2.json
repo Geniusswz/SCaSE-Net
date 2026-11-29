@@ -1,0 +1,136 @@
+{
+  "protocol": {
+    "dataset": "Pulpy3D all annotated foreground, fixed 8192 points",
+    "fold": 0,
+    "seed": 42,
+    "epochs": 30,
+    "arms": [
+      "B",
+      "B_R",
+      "B_RS",
+      "B_S",
+      "B_RP",
+      "RS_center"
+    ],
+    "training_points": "all 8192, original augmentation",
+    "selection": "best validation hybrid at threshold 0.30; validation threshold grid 0.10:0.05:0.50",
+    "splits": {
+      "train": {
+        "teeth": 1981,
+        "cases": 129
+      },
+      "val": {
+        "teeth": 248,
+        "cases": 8
+      },
+      "test": {
+        "teeth": 558,
+        "cases": 35
+      }
+    },
+    "controls": "B shared image context and supervision; R local structural branch; S HKS; P Fourier position; RS_center keeps center gray only in native context",
+    "geometry": "normalized point-set distances, additionally scaled to source image header spatial units",
+    "sampling_uses_reference": true
+  },
+  "models": {
+    "B_RP": {
+      "dice": 0.8650101995896208,
+      "iou": 0.8019624526297398,
+      "precision": 0.8568583749596165,
+      "recall": 0.8956575190018479,
+      "hd95": 0.0581265873177983,
+      "assd": 0.013549669477183753,
+      "thin_recall": 0.8527941586000581,
+      "fp_per_tooth": 37.96953405017921,
+      "threshold": 0.15000000000000002,
+      "distance_valid": 553,
+      "empty_predictions": 5,
+      "case_dice": 0.8505076713214846,
+      "thin_positive_teeth": 547
+    },
+    "RS_center": {
+      "dice": 0.8619128596332797,
+      "iou": 0.7965771268959326,
+      "precision": 0.8647219997920088,
+      "recall": 0.8850998297027234,
+      "hd95": 0.07010411002026652,
+      "assd": 0.014956791905207953,
+      "thin_recall": 0.8222841230640056,
+      "fp_per_tooth": 34.878136200716845,
+      "threshold": 0.3500000000000001,
+      "distance_valid": 557,
+      "empty_predictions": 1,
+      "case_dice": 0.8441492543730693,
+      "thin_positive_teeth": 547
+    },
+    "B_RS": {
+      "dice": 0.8895557690118336,
+      "iou": 0.8273953185726083,
+      "precision": 0.8903575009949365,
+      "recall": 0.9037468588563583,
+      "hd95": 0.044753796215038874,
+      "assd": 0.007073495019071824,
+      "thin_recall": 0.8512883291680354,
+      "fp_per_tooth": 31.376344086021504,
+      "threshold": 0.45000000000000007,
+      "distance_valid": 554,
+      "empty_predictions": 4,
+      "case_dice": 0.8765658487334015,
+      "thin_positive_teeth": 547
+    }
+  },
+  "dual_minus": {
+    "B_RP": {
+      "dice": {
+        "diff": 0.024545569422212903,
+        "ci95": [
+          0.015706519922658375,
+          0.03554956327747983
+        ],
+        "n": 558
+      },
+      "thin_recall": {
+        "diff": -0.0015058294320228138,
+        "ci95": [
+          -0.01625571941666406,
+          0.01388174883613382
+        ],
+        "n": 547
+      },
+      "assd": {
+        "diff": -0.004218998000307344,
+        "ci95": [
+          -0.006764788071197164,
+          -0.0021015896023116767
+        ],
+        "n": 549
+      }
+    },
+    "RS_center": {
+      "dice": {
+        "diff": 0.02764290937855416,
+        "ci95": [
+          0.016944542598427308,
+          0.041835763439107734
+        ],
+        "n": 558
+      },
+      "thin_recall": {
+        "diff": 0.029004206104029727,
+        "ci95": [
+          0.014652908619690942,
+          0.04379552327995492
+        ],
+        "n": 547
+      },
+      "assd": {
+        "diff": -0.006483828941283646,
+        "ci95": [
+          -0.01044849076430943,
+          -0.003169235538255461
+        ],
+        "n": 554
+      }
+    }
+  }
+}

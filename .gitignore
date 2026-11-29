@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+pvcnn/
+data/
+work/
+*.h5
+*.nii
+*.nii.gz
+*.npy
+*.npz
+*.pt
+*.pth
+*.log

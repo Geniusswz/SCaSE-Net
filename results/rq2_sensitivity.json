@@ -1,0 +1,114 @@
+{
+  "candidates": [
+    {
+      "stage": "structure_k",
+      "k": 4,
+      "d": 8,
+      "init": 0.0,
+      "best_epoch": 26,
+      "validation": 0.9148443981713621
+    },
+    {
+      "stage": "structure_k",
+      "k": 8,
+      "d": 8,
+      "init": 0.0,
+      "best_epoch": 26,
+      "validation": 0.9154470267021404
+    },
+    {
+      "stage": "structure_k",
+      "k": 16,
+      "d": 8,
+      "init": 0.0,
+      "best_epoch": 26,
+      "validation": 0.9157575927744359
+    },
+    {
+      "stage": "structure_k",
+      "k": 24,
+      "d": 8,
+      "init": 0.0,
+      "best_epoch": 28,
+      "validation": 0.9149774239059172
+    },
+    {
+      "stage": "structure_k",
+      "k": 32,
+      "d": 8,
+      "init": 0.0,
+      "best_epoch": 25,
+      "validation": 0.9123913003553535
+    },
+    {
+      "stage": "hks_dimensions",
+      "k": 16,
+      "d": 4,
+      "init": 0.0,
+      "best_epoch": 26,
+      "validation": 0.9199703887133025
+    },
+    {
+      "stage": "hks_dimensions",
+      "k": 16,
+      "d": 8,
+      "init": 0.0,
+      "best_epoch": 26,
+      "validation": 0.9157575927744359
+    },
+    {
+      "stage": "hks_dimensions",
+      "k": 16,
+      "d": 16,
+      "init": 0.0,
+      "best_epoch": 26,
+      "validation": 0.9168927475541181
+    },
+    {
+      "stage": "spectral_init",
+      "k": 16,
+      "d": 4,
+      "init": 0.0,
+      "best_epoch": 26,
+      "validation": 0.9199703887133025
+    },
+    {
+      "stage": "spectral_init",
+      "k": 16,
+      "d": 4,
+      "init": 0.005,
+      "best_epoch": 26,
+      "validation": 0.91421689604013
+    },
+    {
+      "stage": "spectral_init",
+      "k": 16,
+      "d": 4,
+      "init": 0.01,
+      "best_epoch": 26,
+      "validation": 0.9181949628425485
+    },
+    {
+      "stage": "spectral_init",
+      "k": 16,
+      "d": 4,
+      "init": 0.02,
+      "best_epoch": 28,
+      "validation": 0.9185217331381865
+    }
+  ],
+  "fold0_test_selected_by_validation": {
+    "dice": 0.8870673019998943,
+    "iou": 0.8243218088780032,
+    "precision": 0.8814498328015318,
+    "recall": 0.9105964637487807,
+    "hd95": 0.04727601713443206,
+    "assd": 0.00768855041599357,
+    "thin_recall": 0.8656230230204249,
+    "fp_per_tooth": 34.02508960573477,
+    "threshold": 0.3500000000000001,
+    "distance_valid": 554,
+    "empty_predictions": 4,
+    "case_dice": 0.8737387705330661
+  }
+}
