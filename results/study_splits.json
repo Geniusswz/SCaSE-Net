@@ -1,0 +1,111 @@
+{
+  "pulpy3d": {
+    "columns": [
+      "sample_idx",
+      "sample_id",
+      "parent_case_id"
+    ],
+    "partitions": {
+      "fold_0_test.csv": {
+        "teeth": 558,
+        "source_groups": 35,
+        "sha256": "b3147c72a42111fc48a5f345ad500ff710499078144adcabb37399da4d9cd34c"
+      },
+      "fold_0_train.csv": {
+        "teeth": 1981,
+        "source_groups": 129,
+        "sha256": "c1ce860a39c423dce44195bac76629ea0a554392630f85fc7bcc8eddb272cfd3"
+      },
+      "fold_0_val.csv": {
+        "teeth": 248,
+        "source_groups": 8,
+        "sha256": "8a3c59d9c66c5faceb05efea25579c0ba29cc4067334f85fb5217ffe71bb4cdf"
+      },
+      "fold_1_test.csv": {
+        "teeth": 558,
+        "source_groups": 35,
+        "sha256": "7a6b8889a1f780bcbeb8c9239b6036ac4e16062bc4159f4aa1577f150f1fa2d2"
+      },
+      "fold_1_train.csv": {
+        "teeth": 1981,
+        "source_groups": 129,
+        "sha256": "6cb90b674296722e2226cdebb29faa686c81c793f483c6c640d57648933e1112"
+      },
+      "fold_1_val.csv": {
+        "teeth": 248,
+        "source_groups": 8,
+        "sha256": "b90b2cfafdca10801d3781b0d6b609a5a1d47c9c9f8e007cbf427f7d38b16fd1"
+      },
+      "fold_2_test.csv": {
+        "teeth": 557,
+        "source_groups": 34,
+        "sha256": "c5aa31d3e5c7c5df28cc11486db0c7d115377b3cd7a7db7cc88b9be3064843ad"
+      },
+      "fold_2_train.csv": {
+        "teeth": 1980,
+        "source_groups": 130,
+        "sha256": "34d9dd650196f24137fad4e3b1f692bed2e524ea3a52c3ab499dc27edfcc3550"
+      },
+      "fold_2_val.csv": {
+        "teeth": 250,
+        "source_groups": 8,
+        "sha256": "97f7bd272e1c97bb778504cb2e6886f6e3e0546de09b103b0184cbac1341446d"
+      },
+      "fold_3_test.csv": {
+        "teeth": 557,
+        "source_groups": 34,
+        "sha256": "0e4423b9525681eade0e1d066ced20ca548a2edb3af1fa8f89825f17a9042483"
+      },
+      "fold_3_train.csv": {
+        "teeth": 1980,
+        "source_groups": 130,
+        "sha256": "25e0efb7b9a0f367a9eae29560568978ea036dc64111def431908f2fe5edfae8"
+      },
+      "fold_3_val.csv": {
+        "teeth": 250,
+        "source_groups": 8,
+        "sha256": "528a3943d2be90f0933b05d4e9dadcc4cae1cf112c032be4d7a4d1ed5fa5c85a"
+      },
+      "fold_4_test.csv": {
+        "teeth": 557,
+        "source_groups": 34,
+        "sha256": "6691e3b59599970ab7e84eec03827e17410159f14ceb85ac3177dab271d9f1cf"
+      },
+      "fold_4_train.csv": {
+        "teeth": 1982,
+        "source_groups": 130,
+        "sha256": "1042597ae9e3e9140f2e58367af679eeca3c9f95bb63aa3928f41905f79b712b"
+      },
+      "fold_4_val.csv": {
+        "teeth": 248,
+        "source_groups": 8,
+        "sha256": "090dfcdcbe43bbbd9b9997c01f0c607bd5eb64a17eaf7ba4748aa232f442acbf"
+      }
+    }
+  },
+  "toothfairy3s": {
+    "columns": [
+      "sample_idx",
+      "sample_id",
+      "parent_case_id",
+      "fdi"
+    ],
+    "partitions": {
+      "fold_0_test.csv": {
+        "teeth": 199,
+        "source_groups": 10,
+        "sha256": "bbd6e40695a10c9a71644b16516278c9e82616b128876631d8514123fdc94980"
+      },
+      "fold_0_train.csv": {
+        "teeth": 767,
+        "source_groups": 35,
+        "sha256": "0c1eeada629217577de59007e2ca799b22a63915bde0d8998125f29337f62d7e"
+      },
+      "fold_0_val.csv": {
+        "teeth": 96,
+        "source_groups": 5,
+        "sha256": "5e8f6d1404fe45b0a8a253b64830ffb7bae3bcfcff300dbcb4f897fd4b3a80b0"
+      }
+    }
+  }
+}

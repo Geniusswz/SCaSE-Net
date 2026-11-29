@@ -117,6 +117,14 @@ how to request dataset access. When running the experiments, please keep
 your data, identifiers, predictions, and checkpoints in local working
 directories.
 
+The [data preparation guide](docs/data-layout.md) includes commands that
+build single-tooth regions from the source scans. ToothFairy3 S fold 0 is
+regenerated from the study's selection rule and seed. For Pulpy3D, the
+original five-fold CSVs are retained by the authors. Requests for these
+files can be directed to the corresponding author, subject to the dataset
+terms. The repository includes aggregate partition sizes and fingerprints
+so you can [check that your local splits match](docs/data-layout.md#check-the-study-partitions).
+
 For each tooth ROI, the study retained all annotated pulp voxels and sampled
 background voxels to fill a fixed 8,192-point budget. This reference-assisted
 selection was applied to training, validation, and test, with identical point
@@ -135,10 +143,9 @@ The training pipeline uses the files below.
 | Source-group splits | `fold_0_train.csv`, `fold_0_val.csv`, and `fold_0_test.csv` (replace 0 for other folds), with `sample_idx`, `sample_id`, and `parent_case_id`. Use the study partitions for a direct numerical comparison. |
 | Original scans | NIfTI volumes in the grid used to define the crop bounds and point-to-voxel coordinates. |
 
-Both builders start from dense single-tooth region exports. The
-[data preparation guide](docs/data-layout.md) walks through each dataset's
-folder layout and shows how to prepare the files used for training and
-evaluation.
+The point builders turn the dense single-tooth regions into the HDF5 files
+used for training and evaluation. The
+[data preparation guide](docs/data-layout.md) provides both stages.
 
 ## Train and evaluate
 
@@ -192,11 +199,11 @@ features from the dense single-tooth regions.
 python -m scase.precompute \
   --points data/tf3-fixed/toothfairy3_S_all_pulp_8192.h5 \
   --metadata data/tf3-fixed/sample_metadata.json \
-  --toothfairy-dense data/tf3-dense \
+  --toothfairy-dense data/tf3-rois/dense \
   --output work/toothfairy-features
 ```
 
-`data/tf3-dense/` contains `imagesTr/` and `labelsTr/` for training,
+`data/tf3-rois/dense/` contains `imagesTr/` and `labelsTr/` for training,
 `imagesVal/` and `labelsVal/` for validation, and `imagesTs/` and
 `labelsTs/` for testing. The command uses `corrected_dense/` next to
 `sample_metadata.json` for repaired crops. Use `--toothfairy-corrected`
@@ -241,7 +248,7 @@ intervals for paired differences.
 | --- | --- |
 | [`scase/model.py`](scase/model.py) and [`scase/preprocessing.py`](scase/preprocessing.py) | Model definition, graph features, and CBCT descriptors |
 | [`scase/experiment.py`](scase/experiment.py) and [`scase/evaluate.py`](scase/evaluate.py) | Train and score the fixed-point experiments |
-| [`scripts/`](scripts/) | Build point datasets, render Table 2, and regenerate the RQ2 plots |
+| [`scripts/`](scripts/) | Export tooth ROIs, build point datasets, check study splits, and reproduce tables and plots |
 | [`configs/`](configs/README.md) | RQ1 baseline settings and their application |
 | [`results/`](results/) | Fold-level aggregate metrics, sensitivity results, and paired estimates |
 
