@@ -1,0 +1,5 @@
+configuration,p0_enabled,pc_enabled,dice,iou,thin_structure_recall,false_positive_points_per_tooth
+both_paths,true,true,0.8896,0.8274,0.8513,31.38
+p0_only,true,false,0.8831,0.8211,0.8598,34.09
+pc_only,false,true,0.8823,0.8202,0.8470,33.20
+auxiliary_loss_only,false,false,0.8820,0.8199,0.8440,35.50

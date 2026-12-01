@@ -1,4 +1,4 @@
-"""Render the archived Table 2 results without data, CUDA, or third-party packages."""
+"""Render the archived RQ2 feature-replacement table without third-party packages."""
 
 import argparse
 import csv

@@ -1,6 +1,6 @@
 <h1 align="center">SCaSE-Net</h1>
 <p align="center"><strong>Beyond Point Attributes</strong><br>
-Source-Anchored Relational and Spectral Encoding for Low-Contrast Dental Pulp Segmentation</p>
+RASIE: An Original-Image-Anchored Relational–Spectral Unified Representation for Low-Contrast Pulp Segmentation</p>
 <p align="center">
   <a href="#method">Method</a> ·
   <a href="#results">Results</a> ·
@@ -17,26 +17,29 @@ and reproduce the reported comparisons.
 ## Method
 
 SCaSE-Net predicts whether each sampled position inside a tooth belongs to pulp
-or background. To make that decision, it uses spatial and intensity
-differences between nearby points, the connections around each point at several
-scales, and its voxel neighborhood in the original cone-beam CT (CBCT) image.
+or background. Its unified relational, spectral, and image embedding (RASIE)
+uses the original cone-beam computed tomography (CBCT) voxel index to align
+three types of information at that position: spatial and intensity differences
+between neighbors, multiscale graph connectivity, and the source CBCT neighborhood.
 
 ![SCaSE-Net architecture with single-tooth preprocessing, parallel local and spectral encoding, and point–voxel segmentation](docs/assets/paper_fig02_architecture.png)
 
-*Paper Figure 2. The dashed paths show where the shared CBCT neighborhood features enter the model.*
+*Paper Figure 2. Overview of SCaSE-Net and the two paths for the shared CBCT neighborhood features.*
+[PDF figure](docs/assets/paper_fig02_architecture.pdf)
 
 The heat kernel signature (HKS) captures graph connections over several
 diffusion times. A shared CBCT encoder supplies neighborhood features at the
-backbone input and again before classification. At the second stage, the CNF
-module uses those features to adjust the backbone output. [Model source](scase/model.py)
+backbone input through the $P_0$ projection and again before classification
+through $P_c$. The second path supplies the image condition used by conditional
+feature fusion (CNF) to adjust the backbone output. [Model source](scase/model.py)
 
 <details>
 <summary><strong>See the three encoders in detail</strong></summary>
 
 ![Local spatial–intensity relations, HKS graph encoding, CBCT neighborhood encoding, and their integration with the backbone and CNF](docs/assets/paper_fig03_encoding.png)
 
-*Paper Figure 3. The diagrams show what each encoder reads and how features
-from the same sampled position enter the model.*
+*Paper Figure 3. Local relations, multiscale HKS, and source CBCT neighborhood encoding.*
+[PDF figure](docs/assets/paper_fig03_encoding.pdf)
 
 </details>
 
@@ -56,12 +59,30 @@ intensity increased thin-structure recall by **2.90 percentage points**.
 > tooth samples. Reference annotations were used to retain all pulp points
 > when constructing the samples, including in the test split.
 
+<details>
+<summary><strong>Table 2 · RASIE image-code paths on Pulpy3D fold 0</strong></summary>
+
+| Image-code paths | Dice | IoU | Thin-structure recall | False-positive points per tooth |
+| --- | ---: | ---: | ---: | ---: |
+| Both paths | **0.8896** | **0.8274** | 0.8513 | **31.38** |
+| $P_0$ only (backbone input) | 0.8831 | 0.8211 | **0.8598** | 34.09 |
+| $P_c$ only (CNF) | 0.8823 | 0.8202 | 0.8470 | 33.20 |
+| Both paths disabled (auxiliary loss only) | 0.8820 | 0.8199 | 0.8440 | 35.50 |
+
+All four configurations used the same sampled points, training budget, and
+validation threshold selection rule. The full configuration had the highest
+Dice and fewest false positives among the four. The backbone-input path alone
+had the highest thin-structure recall. [Download the scores](results/rq1_image_code_paths.csv)
+
+</details>
+
 ![Paired differences between SCaSE-Net and the two representation controls for Dice, thin-structure recall, and normalized ASSD](docs/assets/paper_fig07_rq2.png)
 
 *Paper Figure 7. Paired differences on Pulpy3D fold 0 with 95% confidence intervals from source-group resampling.*
+[PDF figure](docs/assets/paper_fig07_rq2.pdf)
 
 <details>
-<summary><strong>Table 2 · Pulpy3D fold-0 representation controls</strong></summary>
+<summary><strong>Table 3 · Pulpy3D fold-0 representation controls</strong></summary>
 
 The runs used 1,981 training, 248 validation, and 558 test teeth. HD95 and
 ASSD are measured on normalized point coordinates.
@@ -76,8 +97,8 @@ ASSD are measured on normalized point coordinates.
 
 | Question | Files |
 | --- | --- |
-| **RQ1** · Overall comparison | [Main results](results/rq1_main.json) · [Baseline settings](configs/README.md) |
-| **RQ2** · Which evidence helps? | [Table 2 and paired estimates](results/rq2_table2.json) · [Parameter scan](results/rq2_sensitivity.json) |
+| **RQ1** · Overall comparison and image-code paths | [Main results](results/rq1_main.json) · [Baseline settings](configs/README.md) · [Image-code paths](results/rq1_image_code_paths.csv) |
+| **RQ2** · Which evidence helps? | [Table 3 and paired estimates](results/rq2_table2.json) · [Parameter scan](results/rq2_sensitivity.json) |
 | **RQ3** · What changes across ablations? | [Five-fold ablations](results/rq3_ablation.json) · [Matched validation-recall comparison](results/rq3_matched_recall.json) |
 | **Supplement** · How do coverage and classification contribute under uniform sampling? | [Pulpy3D fold-0 protocol, results, and reproduction command](experiments/pulpy3d_fold0_uniform_sampling/README.md) · [Supplementary figure](experiments/pulpy3d_fold0_uniform_sampling/supplementary_figure.png) |
 
@@ -91,12 +112,12 @@ per tooth** relative to PVCNN, using tooth-weighted averages.
 
 | If you'd like to… | Start here |
 | --- | --- |
-| Check the reported results | Generate Table 2 with the Python command below. |
+| Check the representation-control results | Generate Table 3 with the Python command below. |
 | Regenerate the RQ2 plots | Use the Matplotlib commands below. |
 | Run the experiments on your copy of the data | [Prepare the input files](docs/data-layout.md), then [train and evaluate](#train-and-evaluate). |
 | Find a model or its settings | Browse the [repository map](#repository-map) or [compare the variants](#model-variants-and-validation). |
 
-With Python 3.9 or later, you can generate Table 2 from the archived results
+With Python 3.9 or later, you can generate Table 3 from the archived results
 by running either command in the repository root. The Markdown output
 includes the paired 95% intervals from resampling source groups.
 
